@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>耿 · AI 数字文创个人作品介绍</title>
+<style>
+  :root{
+    --bg:#101a14; --bg2:#16241c; --card:#1c2c22; --line:rgba(255,193,7,.25);
+    --gold:#ffc107; --green:#4caf50; --text:#eef3ee; --muted:#9fb0a4;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;
+    background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 60%,var(--bg) 100%);
+    color:var(--text);line-height:1.75;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  header{padding:72px 0 36px;text-align:center}
+  .kicker{color:var(--muted);letter-spacing:.35em;font-size:14px;margin-bottom:18px}
+  h1{font-size:56px;letter-spacing:.08em}
+  h1 .accent{color:var(--gold)}
+  .rule{width:120px;height:4px;background:var(--gold);margin:22px auto;border-radius:2px}
+  .sub{color:var(--gold);font-size:22px;font-weight:700}
+  .sid{color:var(--muted);margin-top:10px;font-size:15px}
+  nav{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:34px 0 8px}
+  nav a{
+    color:var(--text);text-decoration:none;font-size:14px;padding:8px 20px;
+    border:1px solid var(--line);border-radius:999px;transition:.25s;
+  }
+  nav a:hover{border-color:var(--gold);color:var(--gold)}
+  section{padding:56px 0}
+  .sec-head{text-align:center;margin-bottom:36px}
+  .sec-no{color:var(--gold);font-weight:800;font-size:15px;letter-spacing:.3em}
+  h2{font-size:34px;margin-top:8px}
+  .sec-head .rule{margin:16px auto 0}
+  .video-shell{
+    background:var(--card);border:1px solid var(--line);border-radius:20px;
+    padding:18px;box-shadow:0 24px 60px rgba(0,0,0,.45);
+  }
+  video{width:100%;display:block;border-radius:12px;background:#000;aspect-ratio:1/1;object-fit:contain}
+  .video-meta{display:flex;justify-content:space-between;align-items:center;margin-top:14px;color:var(--muted);font-size:14px;flex-wrap:wrap;gap:8px}
+  .download{
+    color:var(--gold);text-decoration:none;border:1px solid var(--line);
+    padding:6px 16px;border-radius:999px;font-size:13px;transition:.25s;
+  }
+  .download:hover{border-color:var(--gold)}
+  .goals{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+  .goal{
+    background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:26px;
+    position:relative;transition:.25s;
+  }
+  .goal:hover{transform:translateY(-4px);border-color:var(--line)}
+  .goal .num{color:var(--gold);font-weight:800;font-size:15px;letter-spacing:.2em}
+  .goal h3{margin:8px 0 10px;font-size:19px}
+  .goal p{color:var(--muted);font-size:15px}
+  /* 在线作品主卡 */
+  .hero-work{
+    background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;
+    box-shadow:0 24px 60px rgba(0,0,0,.4);
+  }
+  .hero-work img{width:100%;display:block}
+  .hero-work .info{padding:26px 30px}
+  .hero-work h3{font-size:24px}
+  .hero-work p{color:var(--muted);font-size:15px;margin-top:10px}
+  .subworks{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin-top:20px}
+  .work{background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:16px;overflow:hidden;transition:.25s;display:flex;flex-direction:column}
+  .work:hover{transform:translateY(-4px);border-color:var(--line)}
+  .work img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+  .work .info{padding:18px 20px;flex:1;display:flex;flex-direction:column}
+  .work h3{font-size:17px}
+  .work p{color:var(--muted);font-size:14px;margin-top:6px;flex:1}
+  .visit{
+    margin-top:14px;align-self:flex-start;color:#101a14;background:var(--gold);text-decoration:none;
+    font-weight:700;font-size:13px;padding:7px 18px;border-radius:999px;transition:.25s;
+  }
+  .visit:hover{filter:brightness(1.08)}
+  .tag{display:inline-block;font-size:12px;color:var(--gold);border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin-bottom:8px}
+  .works{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+  .effects{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+  .effect{background:var(--card);border-left:4px solid var(--green);border-radius:12px;padding:22px 24px}
+  .effect h3{font-size:17px;margin-bottom:8px}
+  .effect p{color:var(--muted);font-size:14.5px}
+  .links{display:grid;gap:14px}
+  .link-row{
+    display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;
+    background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:14px;padding:18px 24px;
+  }
+  .link-row .name{font-weight:700}
+  .link-row .url{color:var(--muted);font-size:14px;word-break:break-all}
+  .link-row a{
+    color:#101a14;background:var(--gold);text-decoration:none;font-weight:700;font-size:14px;
+    padding:8px 20px;border-radius:999px;white-space:nowrap;transition:.25s;
+  }
+  .link-row a:hover{filter:brightness(1.08)}
+  footer{text-align:center;color:var(--muted);font-size:14px;padding:44px 0 56px}
+  @media (max-width:640px){ h1{font-size:40px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header id="top">
+    <div class="kicker">AI 数字文创 · 课程作品汇报</div>
+    <h1>耿<span class="accent"> · 个人作品介绍</span></h1>
+    <div class="rule"></div>
+    <div class="sub">实景三维数字沙盘 × 混元 3D 世界模型 × 3DGS 重建 × 个人 IP</div>
+    <div class="sid">学号 202415012223</div>
+    <nav>
+      <a href="#video">介绍视频</a>
+      <a href="#goal">目的</a>
+      <a href="#online">在线作品</a>
+      <a href="#ip">IP 形象</a>
+      <a href="#effect">效果</a>
+      <a href="#links">作品链接</a>
+    </nav>
+  </header>
+
+  <section id="video">
+    <div class="sec-head">
+      <div class="sec-no">INTRO</div>
+      <h2>介绍视频</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="video-shell">
+      <video src="assets/intro.mp4" controls preload="metadata" poster="assets/link_sand_hero.jpg"></video>
+      <div class="video-meta">
+        <span>《耿个人作品介绍》· 1440×1440 · 约 1 分 43 秒 · 以在线作品为主体，按「目的 → 作品展示 → 效果」呈现</span>
+        <a class="download" href="assets/intro.mp4" download="耿个人作品介绍.mp4">下载视频</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="goal">
+    <div class="sec-head">
+      <div class="sec-no">PART 01</div>
+      <h2>目的</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="goals">
+      <div class="goal">
+        <div class="num">01</div>
+        <h3>构建实景三维数字场景</h3>
+        <p>以真实地理数据（卫星影像、SRTM 地形、OSM 水系道路）搭建高山村可交互三维沙盘，探索乡村数字孪生的可复制路径。</p>
+      </div>
+      <div class="goal">
+        <div class="num">02</div>
+        <h3>用 AI 生成与重建三维世界</h3>
+        <p>用腾讯混元 3D 生成世界模型场景，用 3DGS 高斯泼溅重建真实地标，覆盖「生成 + 重建」两条技术路线。</p>
+      </div>
+      <div class="goal">
+        <div class="num">03</div>
+        <h3>让作品上线可访问</h3>
+        <p>所有作品均以在线链接发布：数字沙盘、3D 平台作品与个人作品集网站，形成「场景—平台—作品集」完整体系。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="online">
+    <div class="sec-head">
+      <div class="sec-no">PART 02 · 主体</div>
+      <h2>在线三维作品</h2>
+      <div class="rule"></div>
+    </div>
+
+    <div class="hero-work">
+      <img src="assets/link_sand_hero.jpg" alt="高山村数字沙盘">
+      <div class="info">
+        <span class="tag">主体作品</span>
+        <h3>AI 数字沙盘 · 高山村实景三维场景</h3>
+        <p>海口市美兰区桂林洋 · 兴洋大道东侧 · 九牧湖畔。以真实地理数据装配的可交互三维沙盘：高清卫星影像贴地、SRTM 地形起伏、OSM 水系与道路，以及可调的太阳方位与水位情景。离线烘焙、无第三方运行时请求。</p>
+      </div>
+    </div>
+
+    <div class="subworks">
+      <div class="work">
+        <img src="assets/link_roam.jpg" alt="三维场景漫游">
+        <div class="info">
+          <span class="tag">沙盘入口一</span>
+          <h3>三维场景漫游</h3>
+          <p>拖拽旋转、滚轮缩放、右键平移；5 组视角预设（全景/村落/近景/街巷/正射），太阳方位与高度可调，地形起伏可夸张，水位滑块做内涝情景对照，附实时比例尺与经纬度拾取。</p>
+          <a class="visit" href="https://db3188848e2f4fb0b0c8373004f73ff2.app.workbuddy.host/viewer/index.html" target="_blank" rel="noopener">进入场景 →</a>
+        </div>
+      </div>
+      <div class="work">
+        <img src="assets/link_amap.jpg" alt="高德实景地图">
+        <div class="info">
+          <span class="tag">沙盘入口二</span>
+          <h3>高德实景地图</h3>
+          <p>高德官方三维白模楼块 + 卫星影像，带楼块高度滑块、底图切换、地标巡航与规划底图面板——本项目唯一有真实建筑体量的视图。</p>
+          <a class="visit" href="https://db3188848e2f4fb0b0c8373004f73ff2.app.workbuddy.host/map/index.html" target="_blank" rel="noopener">打开地图 →</a>
+        </div>
+      </div>
+      <div class="work">
+        <img src="assets/link_hunyuan.jpg" alt="腾讯混元3D世界模型">
+        <div class="info">
+          <span class="tag">生成式 3D</span>
+          <h3>腾讯混元 3D · 世界模型</h3>
+          <p>基于腾讯混元 3D 生成大模型创作世界模型场景，提示词：「阳光明媚的城市街道，行道树在微风中摇曳出斑驳的光影，远处十字路口车流湍急，写实风格」。</p>
+          <a class="visit" href="https://3d.hunyuan.tencent.com/share?shareId=af53743a-7c37-4b54-84f7-0b37fb3d7197&shareType=scene&version=v2" target="_blank" rel="noopener">查看场景 →</a>
+        </div>
+      </div>
+      <div class="work">
+        <img src="assets/ip_haixiaoye.jpg" alt="知天下AI 3DGS" style="object-position:top">
+        <div class="info">
+          <span class="tag">3DGS 重建</span>
+          <h3>知天下 AI · 高斯泼溅作品</h3>
+          <p>3DGS（高斯泼溅）三维重建作品上线知天下 AI 平台，基于 PlayCanvas 引擎真实感立体浏览，支持 Meta Quest 3 / Pico4U 头显沉浸式体验。</p>
+          <a class="visit" href="https://3d.explorerglobal.cn/model/jlgdwj9l" target="_blank" rel="noopener">查看模型 →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ip">
+    <div class="sec-head">
+      <div class="sec-no">PART 02 · 延伸</div>
+      <h2>IP 形象与周边</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="works">
+      <div class="work">
+        <img src="assets/ip_haixiaoye.jpg" alt="海小椰">
+        <div class="info">
+          <span class="tag">数字 IP 形象</span>
+          <h3>「海小椰」· 椰岛非遗传承官</h3>
+          <p>拟人化椰树精灵，融合黎锦纹样与数字科技感，胸前有会发光的「椰雕」芯片，主色椰壳棕与椰叶绿。</p>
+        </div>
+      </div>
+      <div class="work">
+        <img src="assets/ip_mug.jpg" alt="主题马克杯">
+        <div class="info">
+          <span class="tag">个人 IP 周边</span>
+          <h3>主题马克杯</h3>
+          <p>「Painless Runner」卡通形象应用于陶瓷马克杯，清新有记忆点。</p>
+        </div>
+      </div>
+      <div class="work">
+        <img src="assets/ip_tote.jpg" alt="环保帆布袋">
+        <div class="info">
+          <span class="tag">个人 IP 周边</span>
+          <h3>环保帆布袋</h3>
+          <p>单色印花适配帆布材质，适合校园市集与日常传播。</p>
+        </div>
+      </div>
+      <div class="work">
+        <img src="assets/ip_case.jpg" alt="手机壳">
+        <div class="info">
+          <span class="tag">个人 IP 周边</span>
+          <h3>透明手机壳</h3>
+          <p>IP 形象与透明壳体结合，是 IP 日常曝光的高频载体。</p>
+        </div>
+      </div>
+      <div class="work">
+        <img src="assets/ip_standee.jpg" alt="亚克力立牌">
+        <div class="info">
+          <span class="tag">个人 IP 周边</span>
+          <h3>亚克力立牌</h3>
+          <p>全身立绘制成桌面立牌，适合展示与收藏。</p>
+        </div>
+      </div>
+      <div class="work">
+        <img src="assets/ip_hoodie.jpg" alt="连帽卫衣">
+        <div class="info">
+          <span class="tag">个人 IP 周边</span>
+          <h3>连帽卫衣</h3>
+          <p>IP 形象落位服饰单品，完成从虚拟形象到实体穿着的延伸。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="effect">
+    <div class="sec-head">
+      <div class="sec-no">PART 03</div>
+      <h2>效果</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="effects">
+      <div class="effect">
+        <h3>三维场景真实可用</h3>
+        <p>数字沙盘支持漫游、光照与水位情景分析；影像/高程/矢量均来自公开地理数据并离线烘焙，几何零虚构，运行时零第三方请求。</p>
+      </div>
+      <div class="effect">
+        <h3>作品全部上线</h3>
+        <p>世界模型场景与 3DGS 作品分别上线腾讯混元 3D 与知天下 AI 平台，3DGS 支持 VR 头显沉浸式浏览；沙盘与作品集均可公开访问。</p>
+      </div>
+      <div class="effect">
+        <h3>IP 全链路落地</h3>
+        <p>「海小椰」与「Painless Runner」完成从设定、视觉到马克杯、帆布袋、手机壳、立牌、卫衣等周边的完整落地。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="links">
+    <div class="sec-head">
+      <div class="sec-no">LINKS</div>
+      <h2>作品链接</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="links">
+      <div class="link-row">
+        <div><div class="name">AI 数字沙盘 · 高山村实景三维场景</div><div class="url">https://db3188848e2f4fb0b0c8373004f73ff2.app.workbuddy.host/</div></div>
+        <a href="https://db3188848e2f4fb0b0c8373004f73ff2.app.workbuddy.host/" target="_blank" rel="noopener">访问</a>
+      </div>
+      <div class="link-row">
+        <div><div class="name">腾讯混元 3D · 世界模型场景</div><div class="url">https://3d.hunyuan.tencent.com/share?shareId=af53743a-7c37-4b54-84f7-0b37fb3d7197&shareType=scene&version=v2</div></div>
+        <a href="https://3d.hunyuan.tencent.com/share?shareId=af53743a-7c37-4b54-84f7-0b37fb3d7197&shareType=scene&version=v2" target="_blank" rel="noopener">访问</a>
+      </div>
+      <div class="link-row">
+        <div><div class="name">AI 知天下 · 3DGS 三维重建作品</div><div class="url">https://3d.explorerglobal.cn/model/jlgdwj9l</div></div>
+        <a href="https://3d.explorerglobal.cn/model/jlgdwj9l" target="_blank" rel="noopener">访问</a>
+      </div>
+      <div class="link-row">
+        <div><div class="name">个人作品集网站</div><div class="url">https://www.workbuddy.cn/space/d/cf3IHOl0LfnHILwXaBqsUB</div></div>
+        <a href="https://www.workbuddy.cn/space/d/cf3IHOl0LfnHILwXaBqsUB" target="_blank" rel="noopener">访问</a>
+      </div>
+      <div class="link-row">
+        <div><div class="name">个人作品集 · 对话分享</div><div class="url">https://workbuddy.link/p/4migtrBRaNDWhdjNyP2CLC</div></div>
+        <a href="https://workbuddy.link/p/4migtrBRaNDWhdjNyP2CLC" target="_blank" rel="noopener">访问</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>耿 · 202415012223 · AI 数字文创课程作品</footer>
+</div>
+</body>
+</html>
